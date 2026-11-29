@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暮光哨站 | Twilight Outpost</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 主菜单 -->
+    <div id="menuScreen" class="screen active">
+        <div class="menu-container">
+            <div class="title-glow"></div>
+            <h1 class="game-title">暮光哨站</h1>
+            <p class="game-subtitle">TWILIGHT OUTPOST</p>
+            <p class="game-desc">语噬潮吞噬一切，你只有420秒守住最后的信标。</p>
+            <div id="menuApiStatus" class="api-status-pill offline">
+                <span class="status-dot"></span>
+                <span class="status-text">AI导演：未配置（本地模式）</span>
+            </div>
+            <div class="menu-actions">
+                <button id="btnStart" class="btn-primary">选择战场</button>
+                <div class="menu-sub-actions">
+                    <button id="btnOpenApiConfig" class="btn-small btn-accent">⚙ 配置 AI API</button>
+                    <button id="btnQuickDeleteApi" class="btn-small btn-danger" style="display:none">🗑 一键删除 API</button>
+                </div>
+            </div>
+            <div class="version">v0.5 · AI Native Roguelite TD</div>
+        </div>
+    </div>
+
+    <!-- 地图选择界面 -->
+    <div id="mapScreen" class="screen">
+        <div class="map-select-container">
+            <h2 class="map-select-title">选择战场</h2>
+            <div id="mapApiBadge" class="map-api-badge">当前模式：本地生成（可点击右侧配置 AI API）</div>
+            <div class="map-actions">
+                <button id="btnGenMap" class="btn-small">随机生成</button>
+                <button id="btnAiMap" class="btn-small btn-accent">AI生成</button>
+                <button id="btnMapApiConfig" class="btn-small">⚙ API配置</button>
+                <button id="btnClearMaps" class="btn-small btn-danger">清除全部生成</button>
+            </div>
+            <div id="mapList" class="map-list"></div>
+            <button id="btnBackMenu" class="btn-link">← 返回菜单</button>
+        </div>
+    </div>
+
+    <!-- 加载屏幕 -->
+    <div id="loadingScreen" class="screen">
+        <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">AI导演正在编排本局挑战...</p>
+        </div>
+    </div>
+
+    <!-- 情报卡 -->
+    <div id="intelScreen" class="screen">
+        <div class="intel-container">
+            <h2 class="intel-title">本局情报</h2>
+            <div id="intelSourceBadge" class="intel-source-badge"></div>
+            <div class="intel-card">
+                <div id="intelFlavor" class="intel-flavor"></div>
+                <div class="intel-grid">
+                    <div class="intel-item">
+                        <span class="intel-label">敌方偏向</span>
+                        <span id="intelBias" class="intel-value"></span>
+                    </div>
+                    <div class="intel-item">
+                        <span class="intel-label">Boss威胁</span>
+                        <span id="intelBoss" class="intel-value"></span>
+                    </div>
+                    <div class="intel-item">
+                        <span class="intel-label">战场风格</span>
+                        <span id="intelStyle" class="intel-value"></span>
+                    </div>
+                    <div class="intel-item">
+                        <span class="intel-label">扰动词缀</span>
+                        <span id="intelAffixes" class="intel-value"></span>
+                    </div>
+                </div>
+            </div>
+            <button id="btnToSelect" class="btn-primary">进入选卡</button>
+        </div>
+    </div>
+
+    <!-- 选卡界面 -->
+    <div id="selectScreen" class="screen">
+        <div class="select-container">
+            <h2 class="select-title">选择协定体 <span id="selectCount">(0/6)</span></h2>
+            <div class="select-hint">
+                <span class="hint-label">建议能力：</span>
+                <span id="hintTags" class="hint-tags"></span>
+            </div>
+            <div id="cardPool" class="card-pool"></div>
+            <button id="btnConfirmCards" class="btn-primary" disabled>确认出战</button>
+        </div>
+    </div>
+
+    <!-- 游戏主界面 -->
+    <div id="gameScreen" class="screen">
+        <!-- 顶部信息栏 -->
+        <div class="game-hud">
+            <div class="hud-left">
+                <div class="hud-item">
+                    <span class="hud-label">DP</span>
+                    <span id="hudDp" class="hud-value dp-value">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">核心</span>
+                    <span id="hudCore" class="hud-value core-value">♥♥♥</span>
+                </div>
+            </div>
+            <div class="hud-center">
+                <div id="hudTimer" class="hud-timer">07:00</div>
+                <div id="hudWave" class="hud-wave">准备阶段</div>
+            </div>
+            <div class="hud-right">
+                <div id="hudEnemyTactic" class="hud-tactic"></div>
+                <button id="btnPause" class="btn-speed">⏸</button>
+                <button id="btnSpeed" class="btn-speed">1x</button>
+            </div>
+        </div>
+
+        <!-- 游戏画布 -->
+        <div class="game-canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+        </div>
+
+        <!-- 底部卡牌栏 -->
+        <div class="game-hand">
+            <div id="handCards" class="hand-cards"></div>
+            <div id="cardInfo" class="card-info-panel"></div>
+        </div>
+    </div>
+
+    <!-- 暂停覆盖层 -->
+    <div id="pauseOverlay" class="modal">
+        <div class="pause-content">
+            <div class="pause-text">已暂停</div>
+            <p class="pause-hint">点击继续或按 Space 恢复</p>
+            <button id="btnResume" class="btn-primary">继续</button>
+        </div>
+    </div>
+
+    <!-- 升级/操作面板（点击已部署单位时弹出） -->
+    <div id="unitActionPanel" class="unit-action-panel" style="display:none">
+        <div class="uap-header">
+            <span id="uapName" class="uap-name"></span>
+            <span id="uapLevel" class="uap-level"></span>
+        </div>
+        <div id="uapStats" class="uap-stats"></div>
+        <div class="uap-actions">
+            <button id="btnUpgrade" class="btn-upgrade">升级</button>
+            <button id="btnRetreat" class="btn-retreat">撤退</button>
+        </div>
+        <button id="btnCloseUap" class="btn-close-uap">✕</button>
+    </div>
+
+    <!-- 事件选择弹窗 -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content event-modal">
+            <h3 id="eventTitle" class="event-title"></h3>
+            <div class="event-options">
+                <div id="eventOptA" class="event-option option-a">
+                    <h4 id="eventOptAName"></h4>
+                    <p id="eventOptADesc"></p>
+                </div>
+                <div class="event-vs">VS</div>
+                <div id="eventOptB" class="event-option option-b">
+                    <h4 id="eventOptBName"></h4>
+                    <p id="eventOptBDesc"></p>
+                </div>
+            </div>
+            <div id="eventTimer" class="event-timer">10</div>
+        </div>
+    </div>
+
+    <!-- Boss警告 -->
+    <div id="bossWarning" class="modal">
+        <div class="boss-warning-content">
+            <div class="boss-warning-text">⚠ BOSS来袭 ⚠</div>
+            <div id="bossHintText" class="boss-hint"></div>
+        </div>
+    </div>
+
+    <!-- 结算界面 -->
+    <div id="resultScreen" class="screen">
+        <div class="result-container">
+            <h2 id="resultTitle" class="result-title"></h2>
+            <div id="resultText" class="result-flavor"></div>
+            <div class="result-stats">
+                <div class="stat-item"><span class="stat-label">剩余耐久</span><span id="statCore" class="stat-value"></span></div>
+                <div class="stat-item"><span class="stat-label">击杀数</span><span id="statKills" class="stat-value"></span></div>
+                <div class="stat-item"><span class="stat-label">漏怪数</span><span id="statLeaked" class="stat-value"></span></div>
+                <div class="stat-item"><span class="stat-label">总分</span><span id="statScore" class="stat-value score-highlight"></span></div>
+            </div>
+            <div id="resultEnding" class="result-ending"></div>
+            <button id="btnRestart" class="btn-primary">再次挑战</button>
+        </div>
+    </div>
+
+    <!-- AI API 配置弹窗 -->
+    <div id="apiConfigModal" class="modal">
+        <div class="modal-content api-modal">
+            <div class="api-modal-header">
+                <h3>⚙ AI 导演 API 配置</h3>
+                <button id="btnCloseApiModal" class="btn-close-modal" title="关闭">✕</button>
+            </div>
+
+            <div id="apiStatusBar" class="api-status-bar offline">
+                <span id="apiStatusSummary">后台状态：未配置（使用本地战术生成器）</span>
+                <span class="api-security-tag">🔒 后台仅存内存·不落盘</span>
+            </div>
+
+            <div class="api-form">
+                <div class="api-field">
+                    <label for="apiProvider">AI 厂商 / 预设</label>
+                    <select id="apiProvider"></select>
+                </div>
+
+                <div class="api-field-row">
+                    <div class="api-field">
+                        <label for="apiProtocol">接口协议</label>
+                        <select id="apiProtocol">
+                            <option value="openai">OpenAI 兼容</option>
+                            <option value="gemini">Google Gemini</option>
+                            <option value="anthropic">Anthropic Claude</option>
+                        </select>
+                    </div>
+                    <div class="api-field">
+                        <label for="apiModel">模型名称</label>
+                        <input id="apiModel" type="text" placeholder="例如 deepseek-chat / gemini-2.5-flash" autocomplete="off">
+                    </div>
+                </div>
+
+                <div id="apiModelChips" class="api-model-chips"></div>
+
+                <div class="api-field">
+                    <label for="apiBaseUrl">API Base URL（支持官方地址或中转/本地 Ollama）</label>
+                    <input id="apiBaseUrl" type="text" placeholder="https://api.openai.com/v1" autocomplete="off">
+                </div>
+
+                <div class="api-field">
+                    <label for="apiKeyInput">API Key</label>
+                    <div class="api-key-wrap">
+                        <input id="apiKeyInput" type="password" placeholder="输入对应厂商的 API Key（本地 Ollama 可留空）" autocomplete="new-password" spellcheck="false">
+                        <button id="btnToggleApiKey" type="button" class="btn-eye" title="显示/隐藏密钥">👁</button>
+                    </div>
+                </div>
+
+                <label class="api-checkbox">
+                    <input id="apiRememberLocal" type="checkbox">
+                    <span>在当前浏览器中记住配置（不勾选则仅存于本次运行内存，关闭即失效）</span>
+                </label>
+            </div>
+
+            <div id="apiConfigMsg" class="api-config-msg" style="display:none"></div>
+
+            <div class="api-modal-actions">
+                <button id="btnTestApi" type="button" class="btn-small">🔌 测试连接</button>
+                <button id="btnSaveApi" type="button" class="btn-small btn-accent-solid">💾 保存并启用</button>
+                <button id="btnDeleteApi" type="button" class="btn-small btn-danger-solid">🗑 一键删除 API</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

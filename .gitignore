@@ -1,0 +1,38 @@
+# Compiled binaries & build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+twilight-outpost
+twilight-outpost-*
+build/
+dist/
+
+# Test & coverage caches
+*.test
+*.out
+coverage.*
+
+# Environment & local secrets (never commit API keys)
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+api_config.json
+
+# Logs & temporary / backup files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS & IDE metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.sublime-*

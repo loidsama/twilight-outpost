@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Microsoft YaHei', 'Noto Sans SC', 'PingFang SC', sans-serif">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#11112e"/>
+      <stop offset="100%" stop-color="#06060f"/>
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd700" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bossGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4488ff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#4488ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="neon">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="540" rx="14" fill="url(#bgGlow)" stroke="#1e1e3a" stroke-width="2"/>
+
+  <!-- Top HUD Bar -->
+  <rect x="20" y="16" width="920" height="48" rx="8" fill="#0d0d1a" stroke="#1e1e3a"/>
+  <text x="40" y="45" fill="#6a6a8a" font-size="13">DP</text>
+  <text x="66" y="46" fill="#ffd700" font-size="20" font-weight="700">24</text>
+  <text x="120" y="45" fill="#6a6a8a" font-size="13">核心</text>
+  <text x="155" y="46" fill="#ff3366" font-size="18" font-weight="700">♥♥♥</text>
+  <text x="480" y="38" fill="#e8e8ff" font-size="22" font-weight="900" text-anchor="middle">04:12</text>
+  <text x="480" y="55" fill="#00d4ff" font-size="11" text-anchor="middle">第 4/6 波 · 双门直道</text>
+  <rect x="740" y="27" width="110" height="26" rx="5" fill="rgba(255,136,51,0.12)" stroke="#ff8833"/>
+  <text x="795" y="44" fill="#ff8833" font-size="12" text-anchor="middle">战术: 装甲推进</text>
+  <rect x="862" y="27" width="30" height="26" rx="5" fill="#12122a" stroke="#2a2a5a"/>
+  <text x="877" y="45" fill="#c8c8e0" font-size="12" text-anchor="middle">⏸</text>
+  <rect x="898" y="27" width="32" height="26" rx="5" fill="#12122a" stroke="#2a2a5a"/>
+  <text x="914" y="45" fill="#00d4ff" font-size="12" font-weight="700" text-anchor="middle">2x</text>
+
+  <!-- Tactical Grid Frame -->
+  <rect x="40" y="80" width="880" height="370" rx="8" fill="#08081a" stroke="#1e1e3a"/>
+
+  <!-- Grid Lines -->
+  <g stroke="#1b1b38" stroke-width="0.8">
+    <line x1="95" y1="80" x2="95" y2="450"/><line x1="150" y1="80" x2="150" y2="450"/>
+    <line x1="205" y1="80" x2="205" y2="450"/><line x1="260" y1="80" x2="260" y2="450"/>
+    <line x1="315" y1="80" x2="315" y2="450"/><line x1="370" y1="80" x2="370" y2="450"/>
+    <line x1="425" y1="80" x2="425" y2="450"/><line x1="480" y1="80" x2="480" y2="450"/>
+    <line x1="535" y1="80" x2="535" y2="450"/><line x1="590" y1="80" x2="590" y2="450"/>
+    <line x1="645" y1="80" x2="645" y2="450"/><line x1="700" y1="80" x2="700" y2="450"/>
+    <line x1="755" y1="80" x2="755" y2="450"/><line x1="810" y1="80" x2="810" y2="450"/>
+    <line x1="865" y1="80" x2="865" y2="450"/>
+    <line x1="40" y1="126" x2="920" y2="126"/><line x1="40" y1="172" x2="920" y2="172"/>
+    <line x1="40" y1="218" x2="920" y2="218"/><line x1="40" y1="264" x2="920" y2="264"/>
+    <line x1="40" y1="310" x2="920" y2="310"/><line x1="40" y1="356" x2="920" y2="356"/>
+    <line x1="40" y1="402" x2="920" y2="402"/>
+  </g>
+
+  <!-- Dual Paths -->
+  <g fill="#191934">
+    <!-- Upper Path -->
+    <rect x="95" y="126" width="660" height="46" rx="4"/>
+    <rect x="700" y="126" width="55" height="140" rx="4"/>
+    <!-- Lower Path -->
+    <rect x="95" y="356" width="660" height="46" rx="4"/>
+    <rect x="700" y="264" width="55" height="138" rx="4"/>
+    <!-- Core Entry -->
+    <rect x="755" y="241" width="110" height="46" rx="4"/>
+  </g>
+
+  <!-- Path Flow Lines -->
+  <polyline points="122,149 727,149 727,264 835,264" fill="none" stroke="#00d4ff" stroke-opacity="0.32" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <polyline points="122,379 727,379 727,264 835,264" fill="none" stroke="#00d4ff" stroke-opacity="0.32" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+  <!-- Spawn Portals -->
+  <rect x="97" y="128" width="51" height="42" rx="4" fill="rgba(255,51,102,0.18)" stroke="#ff3366" stroke-width="1.5"/>
+  <text x="122" y="153" fill="#ff6688" font-size="11" font-weight="700" text-anchor="middle">SPAWN</text>
+  <rect x="97" y="358" width="51" height="42" rx="4" fill="rgba(255,51,102,0.18)" stroke="#ff3366" stroke-width="1.5"/>
+  <text x="122" y="383" fill="#ff6688" font-size="11" font-weight="700" text-anchor="middle">SPAWN</text>
+
+  <!-- Deployment Slots -->
+  <!-- Ground Slots (Green) -->
+  <g>
+    <rect x="317" y="174" width="51" height="42" rx="4" fill="#1a2e1a" stroke="#44cc66" stroke-width="1.5"/>
+    <rect x="482" y="174" width="51" height="42" rx="4" fill="#1a2e1a" stroke="#2a5a2a"/>
+    <text x="507" y="196" fill="#44cc66" fill-opacity="0.65" font-size="14" text-anchor="middle">▣</text>
+    <text x="507" y="210" fill="#44cc66" fill-opacity="0.65" font-size="9" text-anchor="middle">地面</text>
+
+    <rect x="317" y="312" width="51" height="42" rx="4" fill="#1a2e1a" stroke="#44cc66" stroke-width="1.5"/>
+    <rect x="647" y="174" width="51" height="42" rx="4" fill="#1a2e1a" stroke="#2a5a2a"/>
+    <text x="672" y="196" fill="#44cc66" fill-opacity="0.65" font-size="14" text-anchor="middle">▣</text>
+    <text x="672" y="210" fill="#44cc66" fill-opacity="0.65" font-size="9" text-anchor="middle">地面</text>
+  </g>
+
+  <!-- High Slots (Blue) -->
+  <g>
+    <rect x="262" y="82" width="51" height="42" rx="4" fill="#1a1a3a" stroke="#6688ff" stroke-width="1.5"/>
+    <rect x="427" y="82" width="51" height="42" rx="4" fill="#1a1a3a" stroke="#6688ff" stroke-width="1.5"/>
+    <rect x="427" y="404" width="51" height="42" rx="4" fill="#1a1a3a" stroke="#2a2a6a"/>
+    <text x="452" y="426" fill="#6688ff" fill-opacity="0.65" font-size="14" text-anchor="middle">△</text>
+    <text x="452" y="440" fill="#6688ff" fill-opacity="0.65" font-size="9" text-anchor="middle">高台</text>
+  </g>
+
+  <!-- Device Slots (Purple) -->
+  <g>
+    <rect x="537" y="82" width="51" height="42" rx="4" fill="#2a1a3a" stroke="#cc66ff" stroke-width="1.5"/>
+    <rect x="537" y="404" width="51" height="42" rx="4" fill="#2a1a3a" stroke="#5a2a5a"/>
+    <text x="562" y="426" fill="#cc66ff" fill-opacity="0.65" font-size="14" text-anchor="middle">◎</text>
+    <text x="562" y="440" fill="#cc66ff" fill-opacity="0.65" font-size="9" text-anchor="middle">装置</text>
+  </g>
+
+  <!-- Range Ring (Selected Unit) -->
+  <circle cx="452" cy="103" r="115" fill="rgba(0,212,255,0.04)" stroke="#ffd700" stroke-opacity="0.28" stroke-dasharray="5 4"/>
+
+  <!-- Attack Beams & Chain Lightning -->
+  <line x1="287" y1="103" x2="235" y2="149" stroke="#cc44ff" stroke-width="2.2" filter="url(#neon)"/>
+  <polyline points="452,103 395,149 345,149 295,149" fill="none" stroke="#ff3366" stroke-width="2.2" filter="url(#neon)"/>
+  <circle cx="562" cy="149" r="36" fill="rgba(170,68,255,0.14)" stroke="#aa44ff" stroke-opacity="0.45" stroke-dasharray="4 3"/>
+
+  <!-- Deployed Units -->
+  <!-- Heavy Defender (Ground) -->
+  <circle cx="342" cy="195" r="15" fill="#3388ff" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="342" y="200" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">盾</text>
+  <text x="342" y="216" fill="#ffd700" font-size="9" font-weight="700" text-anchor="middle">★3</text>
+
+  <!-- Pioneer Vanguard (Ground Lower) -->
+  <circle cx="342" cy="333" r="15" fill="#00cc66" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="342" y="338" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">先</text>
+  <text x="342" y="354" fill="#88ccff" font-size="9" font-weight="700" text-anchor="middle">★2</text>
+
+  <!-- Sniper (High) -->
+  <circle cx="287" cy="103" r="15" fill="#cc44ff" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="287" y="108" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">狙</text>
+
+  <!-- Caster (High, Selected) -->
+  <circle cx="452" cy="103" r="18" fill="none" stroke="#ffd700" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="452" cy="103" r="15" fill="#ff3366" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="452" y="108" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">术</text>
+
+  <!-- Device (Slow Tower) -->
+  <circle cx="562" cy="103" r="14" fill="#99cc00" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="562" y="108" fill="#0d0d1a" font-size="12" font-weight="700" text-anchor="middle">装</text>
+
+  <!-- Enemies -->
+  <circle cx="235" cy="149" r="9" fill="#ffaa00"/>
+  <circle cx="295" cy="149" r="10" fill="#ff4444"/>
+  <circle cx="345" cy="149" r="11" fill="#888899" stroke="#ffd700" stroke-width="1.5"/>
+  <circle cx="255" cy="379" r="9" fill="#ff4444"/>
+  <circle cx="305" cy="379" r="9" fill="#44aaff"/>
+
+  <!-- Hexagonal Boss with Shield -->
+  <circle cx="400" cy="149" r="34" fill="url(#bossGlow)"/>
+  <circle cx="400" cy="149" r="22" fill="rgba(68,170,255,0.14)" stroke="#44aaff" stroke-width="2.5"/>
+  <polygon points="400,133 414,141 414,157 400,165 386,157 386,141" fill="#4488ff" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="400" y="153" fill="#ffffff" font-size="9" font-weight="900" text-anchor="middle">BOSS</text>
+  <rect x="378" y="122" width="44" height="4" rx="2" fill="#222"/>
+  <rect x="378" y="122" width="31" height="4" rx="2" fill="#ff3366"/>
+
+  <!-- Beacon Core -->
+  <circle cx="835" cy="264" r="38" fill="url(#coreGlow)"/>
+  <circle cx="835" cy="264" r="16" fill="#ffd700" filter="url(#neon)"/>
+  <text x="835" y="270" fill="#1a1000" font-size="16" font-weight="900" text-anchor="middle">♦</text>
+  <text x="835" y="294" fill="#ffd700" font-size="11" font-weight="700" text-anchor="middle">信标核心 HP:3</text>
+
+  <!-- Floating Damage / DP Text -->
+  <text x="342" y="310" fill="#ffd700" font-size="11" font-weight="700" text-anchor="middle">+3DP</text>
+  <text x="400" y="114" fill="#ff6688" font-size="11" font-weight="700" text-anchor="middle">-260</text>
+
+  <!-- Bottom Legend Bar -->
+  <rect x="20" y="466" width="920" height="56" rx="8" fill="#0d0d1a" stroke="#1e1e3a"/>
+  <rect x="38" y="484" width="16" height="16" rx="3" fill="#1a2e1a" stroke="#44cc66"/>
+  <text x="62" y="497" fill="#c8c8e0" font-size="12">▣ 地面格（先锋/近卫/重装）</text>
+
+  <rect x="242" y="484" width="16" height="16" rx="3" fill="#1a1a3a" stroke="#6688ff"/>
+  <text x="266" y="497" fill="#c8c8e0" font-size="12">△ 高台格（狙击/术师/辅助）</text>
+
+  <rect x="454" y="484" width="16" height="16" rx="3" fill="#2a1a3a" stroke="#cc66ff"/>
+  <text x="478" y="497" fill="#c8c8e0" font-size="12">◎ 装置格（减速/侦测/地雷）</text>
+
+  <circle cx="678" cy="492" r="8" fill="#4488ff" stroke="#44aaff" stroke-width="2"/>
+  <text x="694" y="497" fill="#c8c8e0" font-size="12">Boss 护盾 / 召唤 / 冲刺机制</text>
+
+  <text x="920" y="497" fill="#00d4ff" font-size="12" font-weight="700" text-anchor="end">420s 短局肉鸽塔防</text>
+</svg>

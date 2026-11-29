@@ -102,7 +102,7 @@
 
 ```bash
 # 1. 克隆仓库
-git clone <your-repo-url>
+git clone https://github.com/loidsama/twilight-outpost.git
 cd twilight-outpost
 
 # 2. 启动本地服务（默认端口 8088）
@@ -178,5 +178,3 @@ $env:PORT="9090"; go run main.go
 
 - [玩法策划案｜《暮光哨站》.md](./玩法策划案｜《暮光哨站》.md) — 世界观、20 张协定体卡池、10 张地图变体、6 套波次模板、20 条事件库与 30 条通用词条池设计
 - [CHANGELOG.md](./CHANGELOG.md) — v0.1.0 至 v0.5.0 完整开发与迭代记录
-#   t w i l i g h t - o u t p o s t  
- 
