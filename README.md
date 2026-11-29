@@ -6,10 +6,10 @@
 
 **420 秒短局 · AI Native 轻量 Roguelite 网格塔防**
 
-![Go](https://img.shields.io/badge/Backend-Go%201.22+-00ADD8?style=flat-square&logo=go&logoColor=white)
-![Frontend](https://img.shields.io/badge/Frontend-HTML5%20Canvas%20%2B%20Vanilla%20JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![AI Director](https://img.shields.io/badge/AI%20Director-Multi--Provider%20LLM-00d4ff?style=flat-square)
-![Security](https://img.shields.io/badge/API%20Key-In--Memory%20%26%20Zero--Residue-00ff88?style=flat-square)
+![Go](https://img.shields.io/badge/Backend-Go%201.22+-0e7490?style=flat-square&labelColor=1e293b&logo=go&logoColor=white)
+![Frontend](https://img.shields.io/badge/Frontend-HTML5%20Canvas%20%2B%20Vanilla%20JS-b45309?style=flat-square&labelColor=1e293b&logo=javascript&logoColor=fbbf24)
+![AI Director](https://img.shields.io/badge/AI%20Director-Multi--Provider%20LLM-4f46e5?style=flat-square&labelColor=1e293b)
+![Security](https://img.shields.io/badge/API%20Key-In--Memory%20%26%20Zero--Residue-047857?style=flat-square&labelColor=1e293b)
 
 > 语噬潮吞噬规则与秩序，城市只能在“暮光窗口”中维持短暂稳定。  
 > 你只有 **420 秒（7 分钟）**，作为哨站协定师召唤协定体，守住最后的信标核心。
